@@ -1,26 +1,13 @@
 {
-  "generated_at": "2026-12-21T04:20:45Z",
+  "generated_at": "2026-12-21T15:47:20Z",
   "games": [
-    {
-      "id": "gog-circle-empires",
-      "store": "gog",
-      "title": "Circle Empires",
-      "url": "https://www.gog.com/",
-      "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
-      "ends_at": "2026-12-21T14:00:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "vigente",
-      "note": "Resgate pelo banner de giveaway na página inicial da GOG. Resgatar pode implicar aceitar e-mails de marketing da GOG (dá para desligar depois) — decidir antes do clique.",
-      "detected_at": "2026-12-21T04:06:19+00:00"
-    },
     {
       "id": "epic-graveyard-keeper",
       "store": "epic",
       "title": "Graveyard Keeper",
       "url": "https://store.epicgames.com/pt-BR/p/graveyard-keeper-fa5116",
       "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
-      "ends_at": "2026-12-21T16:00:00Z",
+      "ends_at": "2026-12-21T16:00:00.000Z",
       "price_cents": 0,
       "free_to_keep": true,
       "status": "vigente",
