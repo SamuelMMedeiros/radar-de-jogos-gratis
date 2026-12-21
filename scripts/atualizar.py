@@ -200,9 +200,19 @@ def _parse_iso(valor):
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def montar(detectados, atuais, falhas, agora: datetime) -> list[dict]:
+def montar(detectados, atuais, falhas, agora: datetime,
+           encerrados: dict | None = None) -> list[dict]:
     """Mescla detecção com o arquivo atual: ids/detected_at estáveis,
-    vigente confirmado preservado, vencido removido, preço != 0 fora."""
+    vigente confirmado preservado, vencido removido, preço != 0 fora.
+
+    ``encerrados`` (id -> ends_at confirmado) é o estado local de jogos
+    já vencidos: o agregador costuma informar só a data (fim do dia em
+    UTC), então um giveaway que acabou às 14:00Z reapareceria como
+    candidato até 23:59Z. Candidato cujo prazo cai até 24h depois do
+    encerramento confirmado é a mesma oferta vencida e fica fora;
+    giveaway novo do mesmo jogo (prazo bem posterior) entra normalmente,
+    e detecção oficial "vigente" sempre vence o registro local."""
+    encerrados = encerrados or {}
     atuais_por_id = {g["id"]: g for g in atuais if isinstance(g, dict) and g.get("id")}
     resultado: dict[str, dict] = {}
 
@@ -229,13 +239,21 @@ def montar(detectados, atuais, falhas, agora: datetime) -> list[dict]:
             "note": det.get("note"),
             "detected_at": anterior.get("detected_at") or agora.isoformat(),
         }
+        if det["status"] == "candidato" and jid in encerrados:
+            fim_confirmado = _parse_iso(encerrados[jid])
+            fim_detectado = _parse_iso(det.get("ends_at"))
+            if fim_confirmado is not None and fim_confirmado <= agora and (
+                    fim_detectado is None
+                    or (fim_detectado - fim_confirmado).total_seconds() <= 86400):
+                continue  # mesma oferta já encerrada; prazo do agregador é impreciso
         if anterior.get("status") == "vigente" and det["status"] == "candidato":
             # Já confirmado na página oficial: não rebaixa para candidato.
-            # Sem prazo na detecção, mantém o ends_at anterior confirmado
-            # (se já venceu, aceitar() remove o jogo da lista).
+            # O prazo do agregador (ex.: fim do dia em UTC) nunca sobrescreve
+            # o ends_at anterior confirmado; sem prazo anterior, usa o da
+            # detecção (se já venceu, aceitar() remove o jogo da lista).
             jogo.update(status="vigente", url=anterior["url"],
                         note=anterior.get("note"),
-                        ends_at=det.get("ends_at") or anterior.get("ends_at"))
+                        ends_at=anterior.get("ends_at") or det.get("ends_at"))
         aceitar(jogo)
 
     # Fonte que falhou: mantém os itens atuais das lojas dela.
@@ -277,7 +295,28 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 1
 
-    games = montar(detectados, atuais, falhas, agora)
+    # Estado local (fora do repositório, *.local.json no .gitignore):
+    # jogos já encerrados, para o agregador não ressuscitar oferta vencida.
+    caminho_encerrados = caminho.parent / "encerrados.local.json"
+    encerrados = {}
+    if caminho_encerrados.exists():
+        try:
+            encerrados = json.loads(
+                caminho_encerrados.read_text(encoding="utf-8"))
+            if not isinstance(encerrados, dict):
+                encerrados = {}
+        except (OSError, json.JSONDecodeError):
+            encerrados = {}  # estado local ilegível não trava a atualização
+    for jogo in atuais:
+        if isinstance(jogo, dict) and jogo.get("id"):
+            fim = _parse_iso(jogo.get("ends_at"))
+            if fim is not None and fim <= agora:
+                encerrados[jogo["id"]] = jogo["ends_at"]
+    encerrados = {jid: fim for jid, fim in encerrados.items()
+                   if (_parse_iso(fim) is not None
+                       and (agora - _parse_iso(fim)).days <= 30)}
+
+    games = montar(detectados, atuais, falhas, agora, encerrados)
     saida = {"generated_at": agora.strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games}
     texto = json.dumps(saida, ensure_ascii=False, indent=2) + "\n"
     if args.dry_run:
@@ -286,6 +325,9 @@ def main(argv=None) -> int:
     tmp = caminho.with_suffix(".json.tmp")
     tmp.write_text(texto, encoding="utf-8")
     os.replace(tmp, caminho)  # troca atômica: nunca deixa JSON pela metade
+    caminho_encerrados.write_text(
+        json.dumps(encerrados, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
     vigentes = sum(1 for g in games if g["status"] == "vigente")
     print(f"OK: {len(games)} jogo(s) ({vigentes} vigente(s), "
           f"{len(games) - vigentes} candidato(s)) em {caminho}")

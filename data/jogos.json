@@ -1,19 +1,6 @@
 {
-  "generated_at": "2026-12-21T15:47:20Z",
+  "generated_at": "2026-12-21T21:51:07Z",
   "games": [
-    {
-      "id": "epic-graveyard-keeper",
-      "store": "epic",
-      "title": "Graveyard Keeper",
-      "url": "https://store.epicgames.com/pt-BR/p/graveyard-keeper-fa5116",
-      "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
-      "ends_at": "2026-12-21T16:00:00.000Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "vigente",
-      "note": null,
-      "detected_at": "2026-12-21T04:05:48+00:00"
-    },
     {
       "id": "itch-rulebound",
       "store": "itch",

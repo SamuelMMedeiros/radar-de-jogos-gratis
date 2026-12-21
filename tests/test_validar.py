@@ -183,6 +183,43 @@ class TestAtualizarMontar(unittest.TestCase):
         self.assertEqual(resultado[0]["url"], "https://www.gog.com/")
         self.assertEqual(resultado[0]["ends_at"], anterior["ends_at"])
 
+    def test_vigente_preservado_ignora_prazo_do_agregador(self):
+        # Agregador costuma informar só o fim do dia (23:59Z); o prazo
+        # confirmado na página oficial (ex.: 14:00Z) é o que vale.
+        anterior = jogo_valido(
+            id="gog-jogo-exemplo", store="gog",
+            url="https://www.gog.com/", note="Confirmado na página oficial.",
+            ends_at="2026-12-21T14:00:00Z")
+        detectado = {
+            "store": "gog", "title": "Jogo Exemplo",
+            "url": "https://www.gamerpower.com/open/jogo-exemplo-gog",
+            "image": None, "ends_at": "2026-12-21T23:59:00Z",
+            "price_cents": 0, "free_to_keep": True, "status": "candidato",
+            "note": "Detectado via agregador.",
+        }
+        resultado = atualizar.montar([detectado], [anterior], set(), AGORA)
+        self.assertEqual(len(resultado), 1)
+        self.assertEqual(resultado[0]["ends_at"], "2026-12-21T14:00:00Z")
+
+    def test_encerrado_nao_ressuscita_pelo_agregador(self):
+        # Giveaway confirmado acabou 14:00Z; o agregador só sabe a data
+        # (23:59Z) e reapresenta o jogo como candidato no mesmo dia.
+        detectado = {
+            "store": "gog", "title": "Jogo Exemplo",
+            "url": "https://www.gamerpower.com/open/jogo-exemplo-gog",
+            "image": None, "ends_at": "2026-12-21T23:59:00Z",
+            "price_cents": 0, "free_to_keep": True, "status": "candidato",
+            "note": "Detectado via agregador.",
+        }
+        agora = datetime(2026, 12, 21, 21, 47, tzinfo=timezone.utc)
+        encerrados = {"gog-jogo-exemplo": "2026-12-21T14:00:00Z"}
+        self.assertEqual(
+            atualizar.montar([detectado], [], set(), agora, encerrados), [])
+        # Giveaway novo do mesmo jogo, prazo bem posterior: entra.
+        detectado["ends_at"] = "2027-01-10T23:59:00Z"
+        resultado = atualizar.montar([detectado], [], set(), agora, encerrados)
+        self.assertEqual(len(resultado), 1)
+
 
 class TestArquivosReais(unittest.TestCase):
     def test_dados_do_repositorio_passam_antes_dos_prazos(self):
