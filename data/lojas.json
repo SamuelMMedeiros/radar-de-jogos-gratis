@@ -1,0 +1,67 @@
+{
+  "stores": [
+    {
+      "id": "epic",
+      "name": "Epic Games Store",
+      "automation": "Detecção automática + link; clique final é seu",
+      "connection": "nao_conectada",
+      "login_url": "https://store.epicgames.com/pt-BR/free-games",
+      "how": "Abra a oferta logado na sua conta e conclua o checkout a R$ 0,00; captcha/2FA podem aparecer e param o processo.",
+      "requirements": "Conta grátis; sem API oficial de resgate"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "automation": "Detecção + aviso + link de 1 clique",
+      "connection": "nao_conectada",
+      "login_url": "https://store.steampowered.com/login/",
+      "how": "Abra a página do jogo logado e clique em adicionar à conta; confirme que é jogo (não DLC) e que está R$ 0,00.",
+      "requirements": "Conta grátis; termos vedam bots/scripts"
+    },
+    {
+      "id": "gog",
+      "name": "GOG",
+      "automation": "Detecção via agregador + aviso + link",
+      "connection": "nao_conectada",
+      "login_url": "https://www.gog.com/",
+      "how": "Logado na GOG, resgate pelo banner/página do giveaway; pode implicar aceitar e-mails de marketing (dá para desligar depois).",
+      "requirements": "Conta grátis, sem assinatura; DRM-free"
+    },
+    {
+      "id": "prime",
+      "name": "Prime Gaming (Amazon Luna)",
+      "automation": "Aviso + link; código ativado por você",
+      "connection": "nao_conectada",
+      "login_url": "https://gaming.amazon.com/",
+      "how": "Resgate no Amazon Luna com Prime ativo e, se vier código (ex.: GOG), ative o código na loja indicada para garantir o jogo.",
+      "requirements": "Prime ativo para resgatar (não para manter)"
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft Connect",
+      "automation": "Só aviso + link",
+      "connection": "nao_conectada",
+      "login_url": "https://www.ubisoft.com/",
+      "how": "Abra a página oficial do giveaway logado e resgate na conta; free weekend não fica na conta, só giveaway free-to-keep.",
+      "requirements": "Conta grátis; giveaway é raro (evento/aniversário)"
+    },
+    {
+      "id": "fanatical",
+      "name": "Fanatical",
+      "automation": "Aviso rápido + link (estoque limitado)",
+      "connection": "nao_conectada",
+      "login_url": "https://www.fanatical.com/",
+      "how": "Pegue a chave Steam no giveaway e ative na Steam no mesmo dia; confira antes se o Brasil é elegível.",
+      "requirements": "Conta + newsletter + Steam vinculada com compra ≥ US$ 5"
+    },
+    {
+      "id": "itch",
+      "name": "itch.io",
+      "automation": "Aviso filtrado + link",
+      "connection": "nao_conectada",
+      "login_url": "https://itch.io/login",
+      "how": "Abra a página do jogo logado e conclua o checkout a US$ 0,00; o jogo fica na biblioteca itch.io (sem chave Steam).",
+      "requirements": "Conta grátis; confirmar prazo e elegibilidade"
+    }
+  ]
+}

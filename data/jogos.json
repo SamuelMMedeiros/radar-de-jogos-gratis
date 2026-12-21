@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-21T04:20:45Z",
+  "games": [
+    {
+      "id": "gog-circle-empires",
+      "store": "gog",
+      "title": "Circle Empires",
+      "url": "https://www.gog.com/",
+      "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg",
+      "ends_at": "2026-12-21T14:00:00Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "vigente",
+      "note": "Resgate pelo banner de giveaway na página inicial da GOG. Resgatar pode implicar aceitar e-mails de marketing da GOG (dá para desligar depois) — decidir antes do clique.",
+      "detected_at": "2026-12-21T04:06:19+00:00"
+    },
+    {
+      "id": "epic-graveyard-keeper",
+      "store": "epic",
+      "title": "Graveyard Keeper",
+      "url": "https://store.epicgames.com/pt-BR/p/graveyard-keeper-fa5116",
+      "image": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+      "ends_at": "2026-12-21T16:00:00Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "vigente",
+      "note": null,
+      "detected_at": "2026-12-21T04:05:48+00:00"
+    },
+    {
+      "id": "itch-rulebound",
+      "store": "itch",
+      "title": "Rulebound",
+      "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
+      "ends_at": "2026-12-31T23:59:00Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "candidato",
+      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
+      "detected_at": "2026-12-21T04:06:19+00:00"
+    },
+    {
+      "id": "itch-will-glow-the-wisp",
+      "store": "itch",
+      "title": "Will Glow the Wisp",
+      "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
+      "image": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
+      "ends_at": "2027-01-05T23:59:59Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "candidato",
+      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
+      "detected_at": "2026-12-21T04:06:19+00:00"
+    },
+    {
+      "id": "itch-dual-chroma-academy-carols",
+      "store": "itch",
+      "title": "Dual Chroma: Academy Carols",
+      "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/63c6f67bb9c8b.jpg",
+      "ends_at": null,
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "candidato",
+      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
+      "detected_at": "2026-12-21T04:06:19+00:00"
+    }
+  ]
+}
