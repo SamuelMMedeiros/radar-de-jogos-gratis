@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Segredos — nunca versionar (ver SECURITY.md)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+id_rsa*
+id_ed25519*
+
+# Estado local do aplicativo de resgate (histórico, status das contas,
+# filas e qualquer arquivo gerado só na máquina de quem usa)
+*.local.json
+estado-local/
+historico-local/
+.contas/
+.sessao/
+
+# Dependências e sistema
+node_modules/
+.DS_Store
+Thumbs.db

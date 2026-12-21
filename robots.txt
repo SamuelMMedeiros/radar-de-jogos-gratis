@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radar-de-jogos-gratis.netlify.app/sitemap.xml

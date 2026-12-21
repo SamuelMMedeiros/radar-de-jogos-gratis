@@ -1,0 +1,102 @@
+# Radar de Jogos Grátis — site estático, sem etapa de build.
+# Publica a raiz do repositório: index.html, páginas .html reais (como
+# privacidade e termos), manifest, assets/ e data/*.json. Sem redirects:
+# as páginas são arquivos reais e qualquer regra de reescrita só criaria
+# risco de quebrar link direto.
+# ATENÇÃO — publish na raiz: docs/, scripts/ e qualquer outro arquivo
+# versionado também ficam acessíveis pela URL pública. Por isso nada
+# sensível pode morar neste repositório: nenhum segredo, nenhuma senha,
+# nenhuma chave, nenhum dado pessoal (ver SECURITY.md e .gitignore).
+
+[build]
+  publish = "."
+  # Sem "command": não há build. O que está na branch main do GitHub é o
+  # que vai ao ar no deploy automático do Netlify.
+
+# ---------------------------------------------------------------------------
+# Segurança — vale para tudo
+# ---------------------------------------------------------------------------
+# CSP estrita, compatível com front sem script/style inline: JS e CSS só de
+# assets/ do próprio domínio e fetch só para o próprio domínio (os
+# data/*.json). Única abertura: img-src aceita https: porque as capas dos
+# jogos vêm do CDN das lojas/agregador; imagem não executa código e o
+# restante continua fechado — script-src e connect-src seguem 'self'.
+# worker-src/manifest-src 'self' são explícitos para o service worker e o
+# manifest: worker ou manifest de fora continuam proibidos mesmo se o
+# default-src um dia mudar. object-src 'none' bloqueia plugins/objetos,
+# frame-ancestors 'none' impede o site de ser embutido em iframe de
+# terceiros, base-uri 'self' impede sequestro de URLs relativas e
+# form-action 'self' impede formulário de enviar para fora. Se um dia
+# entrar fonte, API ou serviço externo, a origem nova precisa ser
+# adicionada aqui de propósito — nunca liberar com 'unsafe-inline'.
+# HSTS força HTTPS, nosniff impede o navegador de adivinhar tipo de
+# arquivo, X-Frame-Options DENY reforça o frame-ancestors, Referrer-Policy
+# limita o que vaza ao sair para a loja, Permissions-Policy desliga
+# recursos que o site não usa e COOP isola a janela de origens externas.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+
+# ---------------------------------------------------------------------------
+# Cache
+# ---------------------------------------------------------------------------
+# Regra geral: nada de cache longo em HTML, dados, CSS/JS ou manifest.
+# Os assets são versionados no HTML (?v=...): HTML novo pede URL nova de
+# CSS/JS, então nunca casa com arquivo velho guardado no celular — foi
+# esse casamento de HTML novo com CSS antigo que já quebrou a navegação
+# mobile em outro site. Revalidar sempre (max-age=0, must-revalidate)
+# custa uma checagem rápida e evita jogo vencido ou layout quebrado
+# aparecendo como se fosse atual.
+
+# Raiz e páginas HTML: sempre revalidados, para a versão nova aparecer
+# no próximo acesso depois do deploy.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Dados dos jogos: revalidar sempre. É o conteúdo que muda a cada
+# checagem; cache velho aqui significa oferta vencida aparecendo como
+# válida ou jogo novo demorando para aparecer.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Assets (CSS/JS/imagens próprias): revalidar sempre no cache HTTP.
+# Quem dá velocidade é o versionamento ?v= no HTML, não cache longo.
+# Se um dia os arquivos ganharem hash no nome, dá para rever esta regra.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Service worker (se existir na raiz): revalidar sempre. SW preso em
+# cache HTTP significa estratégia de cache velha rodando por dias sem
+# ninguém perceber.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Manifest: revalidar sempre (nome, ícones e tema mudam sem trocar a
+# URL) e MIME explícito para o navegador aceitar sem depender do padrão
+# do servidor para a extensão .webmanifest.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/manifest+json"

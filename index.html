@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar de Jogos Grátis — jogos que ficam na sua conta</title>
+  <meta name="description" content="Detecta jogos gratuitos que ficam na sua conta (free-to-keep): vigentes levam ao resgate oficial na loja; candidatos, a confirmar, levam ao agregador. O clique final é sempre seu.">
+  <link rel="canonical" href="https://radar-de-jogos-gratis.netlify.app/">
+  <meta property="og:title" content="Radar de Jogos Grátis — jogos que ficam na sua conta">
+  <meta property="og:description" content="Detecta jogos gratuitos que ficam na sua conta (free-to-keep): vigentes levam ao resgate oficial na loja; candidatos, a confirmar, levam ao agregador. O clique final é sempre seu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://radar-de-jogos-gratis.netlify.app/">
+  <meta property="og:image" content="https://radar-de-jogos-gratis.netlify.app/assets/img/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Radar de Jogos Grátis — jogos que ficam na sua conta">
+  <meta name="twitter:description" content="Jogos gratuitos free-to-keep detectados, com prazo e link de resgate. O clique final é sempre seu.">
+  <meta name="twitter:image" content="https://radar-de-jogos-gratis.netlify.app/assets/img/logo.svg">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221b">
+  <script src="assets/js/app.js?v=20261221b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Radar de Jogos Grátis — página inicial">
+      <img class="brand-logo" src="assets/img/logo.svg" alt="" width="40" height="40">
+      <span class="brand-name">Radar de Jogos Grátis</span>
+    </a>
+    <nav class="topnav" aria-label="Seções da página">
+      <a href="#vigentes">Jogos</a>
+      <a href="#lojas">Lojas</a>
+      <a href="#contas">Minhas contas</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <h1 id="titulo-principal">Jogo grátis que fica na sua conta, sem perder o prazo.</h1>
+      <p class="hero-line">O radar detecta jogos gratuitos <strong>free-to-keep</strong>: os vigentes levam ao resgate oficial na loja; os candidatos, ainda a confirmar, levam ao agregador de ofertas — o clique final é sempre seu, sem senha pedida aqui.</p>
+      <p class="hero-meta" id="hero-meta">Carregando os dados mais recentes…</p>
+    </section>
+
+    <section class="busca" aria-label="Buscar e filtrar jogos">
+      <label class="busca-label" for="busca">Buscar por título</label>
+      <input class="busca-input" id="busca" type="search" name="busca" placeholder="Ex.: nome do jogo" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="filtros-loja" role="group" aria-label="Filtrar por loja"></div>
+      <p class="resultado-contagem" id="resultado-contagem" aria-live="polite"></p>
+      <p class="sr-only" id="anuncio" aria-live="polite"></p>
+    </section>
+
+    <div class="status-box" id="status-box" hidden></div>
+
+    <section class="secao" id="vigentes" aria-labelledby="titulo-vigentes">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-vigentes" tabindex="-1">Vencendo em breve / vigentes</h2>
+        <p>Ordenados pelo prazo mais curto. Confira se o preço está <strong>R$ 0,00</strong> antes de concluir o resgate na loja.</p>
+      </div>
+      <div class="grade" id="lista-vigentes">
+        <p class="estado">Carregando jogos vigentes…</p>
+      </div>
+    </section>
+
+    <section class="secao" id="candidatos" aria-labelledby="titulo-candidatos">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-candidatos" tabindex="-1">Candidatos a confirmar</h2>
+        <p>Estes itens ainda <strong>não foram confirmados</strong> como gratuitos que ficam na conta, e o botão deles leva ao <strong>agregador de ofertas</strong>, não direto à loja oficial. Confira o preço e as condições na loja antes de qualquer resgate.</p>
+      </div>
+      <div class="grade" id="lista-candidatos">
+        <p class="estado">Carregando candidatos…</p>
+      </div>
+    </section>
+
+    <section class="secao" id="encerrados" aria-labelledby="titulo-encerrados">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-encerrados" tabindex="-1">Encerrados recentemente</h2>
+        <p>Estes prazos já venceram: eles <strong>não contam como vigentes</strong> e ficam aqui só como registro. Não conte com o resgate gratuito neles.</p>
+      </div>
+      <div class="grade" id="lista-encerrados">
+        <p class="estado">Nenhum prazo encerrado na lista atual.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="historico" aria-labelledby="titulo-historico">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-historico" tabindex="-1">Meu histórico</h2>
+        <p>Jogos que você marcou neste aparelho como resgatado, já tinha ou ignorar. Fica salvo só aqui, no seu navegador.</p>
+      </div>
+      <div class="historico-lista" id="lista-historico">
+        <p class="estado">Nada marcado ainda. Use os botões em um jogo para ele sair da lista principal e aparecer aqui.</p>
+      </div>
+    </section>
+
+    <section class="secao" id="lojas" aria-labelledby="titulo-lojas">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-lojas">Lojas cobertas</h2>
+        <p>O nível de automação real de cada loja, sem exagero: onde não há resgate automático oficial, o radar detecta e avisa — quem resgata é você, na loja.</p>
+      </div>
+      <div class="grade grade-lojas" id="lista-lojas">
+        <p class="estado">Carregando lojas…</p>
+      </div>
+    </section>
+
+    <section class="secao" id="contas" aria-labelledby="titulo-contas">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-contas">Minhas contas</h2>
+        <p>Nenhuma conta está conectada a este site — e nenhuma senha é pedida aqui, nunca.</p>
+      </div>
+
+      <div class="aviso-contas">
+        <h3>Como conectar com segurança (na sessão de conexão das contas)</h3>
+        <ol>
+          <li>Use o botão de cada loja para abrir o <strong>site oficial</strong> dela e faça login <strong>só lá</strong>, direto na loja.</li>
+          <li>Nunca digite sua senha neste site: não existe campo de senha aqui e ninguém deve pedir isso a você.</li>
+          <li>Se a loja pedir captcha ou código de verificação (2FA), resolva com você presente, na hora — nada disso é contornado.</li>
+          <li>Não há promessa de resgate 100% automático: o radar detecta e leva ao resgate oficial, e o <strong>clique final é sempre seu</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="grade grade-lojas" id="lista-contas">
+        <p class="estado">Carregando contas…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p id="rodape-atualizacao">Dados ainda não carregados.</p>
+    <nav aria-label="Links do rodapé">
+      <a href="privacidade.html">Privacidade</a>
+      <a href="termos.html">Termos de uso</a>
+    </nav>
+    <p class="rodape-nota">Site estático e independente. As marcas e os jogos pertencem às suas respectivas lojas e desenvolvedores.</p>
+  </footer>
+</body>
+</html>
