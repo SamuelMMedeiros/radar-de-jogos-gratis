@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T21:47:24Z",
+  "generated_at": "2026-12-24T21:47:28Z",
   "games": [
     {
-      "id": "epic-fortune-seller",
+      "id": "epic-sea-of-stars-sunset-edition",
       "store": "epic",
-      "title": "Fortune Seller",
-      "url": "https://store.epicgames.com/pt-BR/p/fortune-seller-218103",
-      "image": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
-      "ends_at": "2026-12-24T16:00:00.000Z",
+      "title": "Sea of Stars: Sunset Edition",
+      "url": "https://store.epicgames.com/pt-BR/p/sea-of-stars-sunset-edition-c9cf97",
+      "image": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
+      "ends_at": "2026-12-25T16:00:00.000Z",
       "price_cents": 0,
       "free_to_keep": true,
       "status": "vigente",
       "note": null,
-      "detected_at": "2026-12-23T21:47:24.597676+00:00"
+      "detected_at": "2026-12-24T21:47:28.556018+00:00"
     },
     {
       "id": "itch-rulebound",
