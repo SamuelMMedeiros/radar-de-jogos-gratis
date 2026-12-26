@@ -1,32 +1,6 @@
 {
-  "generated_at": "2026-12-25T21:47:26Z",
+  "generated_at": "2026-12-26T03:47:36Z",
   "games": [
-    {
-      "id": "itch-poubelle-city",
-      "store": "itch",
-      "title": "Poubelle City",
-      "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/6a9990ba771d1.jpg",
-      "ends_at": "2026-12-25T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
-    },
-    {
-      "id": "itch-saga-of-the-moon-priestess",
-      "store": "itch",
-      "title": "Saga of the Moon Priestess",
-      "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/694d5a27e244c.jpg",
-      "ends_at": "2026-12-25T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
-    },
     {
       "id": "epic-deathloop",
       "store": "epic",
