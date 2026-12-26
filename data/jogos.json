@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-26T03:47:36Z",
+  "generated_at": "2026-12-26T21:47:34Z",
   "games": [
     {
-      "id": "epic-deathloop",
+      "id": "epic-unbeatable",
       "store": "epic",
-      "title": "DEATHLOOP",
-      "url": "https://store.epicgames.com/pt-BR/p/deathloop",
-      "image": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
-      "ends_at": "2026-12-26T16:00:00.000Z",
+      "title": "UNBEATABLE",
+      "url": "https://store.epicgames.com/pt-BR/p/unbeatable-e0ea49",
+      "image": "https://cdn1.epicgames.com/spt-assets/d87816d1c9bf4a348d604fe9e0eadf4e/unbeatable-1cwd2.jpg",
+      "ends_at": "2026-12-27T16:00:00.000Z",
       "price_cents": 0,
       "free_to_keep": true,
       "status": "vigente",
       "note": null,
-      "detected_at": "2026-12-25T21:47:26.678839+00:00"
+      "detected_at": "2026-12-26T21:47:34.733175+00:00"
     },
     {
       "id": "gog-memoria",
