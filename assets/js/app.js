@@ -205,6 +205,160 @@ function estaEncerrado(jogo, agoraMs) {
   return Number.isFinite(fimMs) && fimMs <= agoraMs;
 }
 
+/* ---------- Lembrete de calendário (antes de vencer) ----------
+   Tudo no navegador: o botão baixa um arquivo .ics com alarme 2h antes
+   do fim da oferta e o link ao lado abre o Google Agenda já preenchido.
+   Sem conta, sem servidor e sem dado pessoal saindo daqui. */
+
+const DUAS_HORAS_MS = 2 * 60 * 60 * 1000;
+
+function dataUtcIcs(ms) {
+  return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+function escaparIcs(texto) {
+  return String(texto || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r\n|\r|\n/g, "\\n");
+}
+
+// Linhas do .ics têm no máximo 75 octetos; continuação começa com espaço.
+function dobrarLinhaIcs(linha) {
+  const codificador = new TextEncoder();
+  if (codificador.encode(linha).length <= 75) return linha;
+  const partes = [];
+  let atual = "";
+  let bytesAtual = 0;
+  for (const caractere of linha) {
+    const bytes = codificador.encode(caractere).length;
+    const limite = partes.length === 0 ? 75 : 74;
+    if (bytesAtual + bytes > limite) {
+      partes.push(atual);
+      atual = caractere;
+      bytesAtual = bytes;
+    } else {
+      atual += caractere;
+      bytesAtual += bytes;
+    }
+  }
+  partes.push(atual);
+  return partes.join("\r\n ");
+}
+
+function montarIcs(jogo, fimMs, agoraMs) {
+  const titulo = textoSeguro(jogo.title) || "Jogo sem título";
+  const loja = nomeLoja(jogo.store);
+  const link = urlHttpsSegura(jogo.url) || "";
+  const candidato = jogo.status === "candidato";
+  // Alarme 2h antes; se faltar menos que isso, avisa quase já.
+  const minutosRestantes = Math.floor((fimMs - agoraMs) / 60000);
+  const alarmeMin = Math.max(1, Math.min(120, minutosRestantes - 1));
+  const descricao = [
+    candidato
+      ? `"${titulo}" é candidato a jogo grátis na ${loja} (a confirmar): confira se está R$ 0,00 e se fica na sua conta antes de concluir.`
+      : `Resgatar "${titulo}" grátis na ${loja} antes de vencer. Confira se está R$ 0,00 antes de concluir.`,
+    `Prazo final: ${formatarData(jogo.ends_at)} (horário de Brasília).`,
+    link ? `Link: ${link}` : "",
+    "Lembrete criado pelo Radar de Jogos Grátis.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const linhas = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Radar de Jogos Gratis//Lembrete//PT-BR",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${textoSeguro(jogo.id) || "jogo"}-${fimMs}@radar-de-jogos-gratis`,
+    `DTSTAMP:${dataUtcIcs(agoraMs)}`,
+    `DTSTART:${dataUtcIcs(fimMs)}`,
+    `DTEND:${dataUtcIcs(fimMs + 15 * 60 * 1000)}`,
+    `SUMMARY:${escaparIcs(`Resgatar ${titulo} grátis — vence em 2h (${loja})`)}`,
+    `DESCRIPTION:${escaparIcs(descricao)}`,
+    ...(link ? [`URL:${link}`] : []),
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${escaparIcs(`"${titulo}" grátis na ${loja} vence em 2h. Resgate agora para ficar na sua conta.`)}`,
+    `TRIGGER:-PT${alarmeMin}M`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+  return linhas.map(dobrarLinhaIcs).join("\r\n") + "\r\n";
+}
+
+function baixarIcs(jogo, fimMs) {
+  const agoraMs = Date.now();
+  const conteudo = montarIcs(jogo, fimMs, agoraMs);
+  const blob = new Blob([conteudo], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const nomeArquivo =
+    normalizar(textoSeguro(jogo.title)).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "jogo";
+  link.href = url;
+  link.download = `lembrete-${nomeArquivo}.ics`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  anunciar(
+    `Lembrete de "${textoSeguro(jogo.title) || "jogo"}" baixado. Abra o arquivo para adicionar ao seu calendário; o alarme toca 2h antes do prazo.`
+  );
+}
+
+function urlGoogleAgenda(jogo, fimMs, agoraMs) {
+  const titulo = textoSeguro(jogo.title) || "Jogo sem título";
+  const loja = nomeLoja(jogo.store);
+  const link = urlHttpsSegura(jogo.url) || "";
+  // Bloco visível nas 2h finais (ou a partir de agora, se já estiver nelas).
+  const inicioMs = Math.max(fimMs - DUAS_HORAS_MS, agoraMs + 60 * 1000);
+  const detalhes = [
+    jogo.status === "candidato"
+      ? `Candidato a jogo grátis na ${loja} (a confirmar): confira se está R$ 0,00 e se fica na sua conta.`
+      : `Resgatar grátis na ${loja} antes de vencer. Confira se está R$ 0,00 antes de concluir.`,
+    `Prazo final: ${formatarData(jogo.ends_at)} (horário de Brasília).`,
+    link,
+    "Lembrete criado pelo Radar de Jogos Grátis.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const parametros = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Resgatar ${titulo} grátis — vence em 2h (${loja})`,
+    dates: `${dataUtcIcs(inicioMs)}/${dataUtcIcs(fimMs)}`,
+    details: detalhes,
+  });
+  return `https://calendar.google.com/calendar/render?${parametros.toString()}`;
+}
+
+function montarLembrete(jogo, fimMs, agoraMs) {
+  const bloco = criar("div", "lembrete");
+  const titulo = textoSeguro(jogo.title) || "jogo";
+
+  const botao = criar("button", "botao-lembrete", "🔔 Lembrar antes de vencer");
+  botao.type = "button";
+  botao.setAttribute(
+    "aria-label",
+    `Baixar lembrete de calendário para resgatar ${titulo}, com alarme 2 horas antes do prazo`
+  );
+  botao.addEventListener("click", () => baixarIcs(jogo, fimMs));
+  bloco.appendChild(botao);
+
+  const google = criar("a", "link-google-agenda", "ou adicionar no Google Agenda");
+  google.href = urlGoogleAgenda(jogo, fimMs, agoraMs);
+  google.target = "_blank";
+  google.rel = "noopener noreferrer";
+  google.setAttribute(
+    "aria-label",
+    `Adicionar lembrete de ${titulo} no Google Agenda, nas 2 horas finais do prazo (abre em nova aba)`
+  );
+  bloco.appendChild(google);
+  return bloco;
+}
+
 /* ---------- Cards de jogo ---------- */
 
 function capaFallback(titulo) {
@@ -326,6 +480,11 @@ function montarCardJogo(jogo, agoraMs) {
     acoes.appendChild(
       criar("p", "card-nota", candidato ? "Link do candidato indisponível nos dados atuais." : "Link oficial indisponível nos dados atuais.")
     );
+  }
+
+  // Lembrete só faz sentido com prazo futuro conhecido.
+  if (temPrazo && !encerrado && fimMs - agoraMs > 5 * 60 * 1000) {
+    acoes.appendChild(montarLembrete(jogo, fimMs, agoraMs));
   }
 
   const acoesAparelho = criar("div", "acoes-aparelho");
