@@ -1,31 +1,18 @@
 {
-  "generated_at": "2026-12-27T21:47:29Z",
+  "generated_at": "2026-12-28T21:52:37Z",
   "games": [
     {
-      "id": "epic-monument-valley-3",
+      "id": "epic-alien-isolation",
       "store": "epic",
-      "title": "Monument Valley 3",
-      "url": "https://store.epicgames.com/pt-BR/p/monument-valley-3-e8f642",
-      "image": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
-      "ends_at": "2026-12-28T16:00:00.000Z",
+      "title": "Alien: Isolation",
+      "url": "https://store.epicgames.com/pt-BR/p/alien-isolation",
+      "image": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+      "ends_at": "2026-12-29T16:00:00.000Z",
       "price_cents": 0,
       "free_to_keep": true,
       "status": "vigente",
       "note": null,
-      "detected_at": "2026-12-27T21:47:29.865545+00:00"
-    },
-    {
-      "id": "gog-memoria",
-      "store": "gog",
-      "title": "Memoria",
-      "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/6b2e7f484d570.jpg",
-      "ends_at": "2026-12-28T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
+      "detected_at": "2026-12-28T21:52:37.535783+00:00"
     },
     {
       "id": "itch-dire-echo",
