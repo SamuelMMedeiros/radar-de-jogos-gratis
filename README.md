@@ -103,3 +103,14 @@ propósito por enquanto:
 - **Elegibilidade varia.** Região, assinatura ativa (Prime), conta
   vinculada e limite de chaves (Fanatical) podem impedir um resgate
   mesmo com a oferta listada.
+
+## Link direto por jogo (29/12/2026)
+
+- Padrão: `https://radar-de-jogos-gratis.netlify.app/?jogo=<id>` (o `id`
+  é o campo `id` do jogo em `data/jogos.json`). Ao abrir, a página rola
+  até o card daquele jogo e o destaca; candidato continua declarado
+  "a confirmar" e encerrado continua encerrado.
+- O botão **Compartilhar** de cada card já manda esse link direto (com
+  `utm_source=compartilhar&utm_medium=share`).
+- Jogo que saiu da lista: a página avisa e mostra as listas normais.
+  O link nunca resgata sozinho — o clique final é manual, na loja.

@@ -402,6 +402,13 @@ main {
   border-color: #92600a;
 }
 
+/* Jogo aberto pelo link direto (?jogo=<id>): destaque temporário no card,
+   sem mudar o layout aprovado. */
+.card-destaque-link {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
 .capa {
   position: relative;
   aspect-ratio: 16 / 9;

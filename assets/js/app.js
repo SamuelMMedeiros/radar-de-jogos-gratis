@@ -396,6 +396,9 @@ function montarCardJogo(jogo, agoraMs) {
   const urgente = temPrazo && !encerrado && fimMs - agoraMs < UM_DIA_MS;
 
   const card = criar("article", candidato ? "card card-candidato" : "card");
+  // Link direto ?jogo=<id> encontra e destaca este card (ver aplicarLinkDireto).
+  card.dataset.jogoId = textoSeguro(jogo.id);
+  card.tabIndex = -1;
   card.appendChild(montarCapa(jogo));
 
   const corpo = criar("div", "card-corpo");
@@ -512,7 +515,8 @@ function montarCardJogo(jogo, agoraMs) {
     const texto = candidato
       ? `${titulo} é candidato a jogo grátis que fica na conta na ${nomeLoja(jogo.store)}${prazo} — a confirmar na loja, confira se está R$ 0,00:`
       : `${titulo} grátis para ficar na sua conta na ${nomeLoja(jogo.store)}${prazo}. Resgate no link oficial antes de vencer:`;
-    const url = `${window.location.origin}${window.location.pathname}?utm_source=compartilhar&utm_medium=share`;
+    // Compartilhar manda o link direto do jogo: quem abre cai no card dele.
+    const url = linkDiretoJogo(jogo);
     try {
       if (navigator.share) {
         await navigator.share({ title: "Radar de Jogos Grátis", text: texto, url });
@@ -528,6 +532,50 @@ function montarCardJogo(jogo, agoraMs) {
 
   card.appendChild(corpo);
   return card;
+}
+
+/* ---------- Link direto por jogo (?jogo=<id>) ----------
+   Compartilhar e divulgar usam ?jogo=<id>: ao abrir, a página rola até o
+   card daquele jogo e o destaca. Candidato continua declarado candidato e
+   encerrado continua encerrado — o link só aponta, nunca resgata sozinho. */
+
+function linkDiretoJogo(jogo) {
+  return (
+    `${window.location.origin}${window.location.pathname}` +
+    `?jogo=${encodeURIComponent(textoSeguro(jogo.id))}` +
+    `&utm_source=compartilhar&utm_medium=share`
+  );
+}
+
+let linkDiretoAplicado = false;
+function aplicarLinkDireto() {
+  if (linkDiretoAplicado || !estado.dadosOk) return;
+  const id = new URLSearchParams(window.location.search).get("jogo");
+  if (!id) return;
+  linkDiretoAplicado = true;
+  const jogo = estado.jogos.find((item) => item.id === id);
+  if (!jogo) {
+    anunciar("O jogo desse link não está mais na lista atual do radar. Veja os vigentes e candidatos abaixo.");
+    return;
+  }
+  const titulo = textoSeguro(jogo.title) || "Jogo sem título";
+  if (estado.acoes[jogo.id]) {
+    anunciar(`"${titulo}" já está marcado no seu histórico neste aparelho.`);
+    const historico = document.getElementById("titulo-historico");
+    if (historico) historico.scrollIntoView({ block: "start" });
+    return;
+  }
+  const card = document.querySelector(`[data-jogo-id="${CSS.escape(id)}"]`);
+  if (!card) return;
+  card.classList.add("card-destaque-link");
+  card.scrollIntoView({ block: "center" });
+  card.focus({ preventScroll: true });
+  const situacao = estaEncerrado(jogo, Date.now())
+    ? "o prazo dele já encerrou"
+    : jogo.status === "candidato"
+      ? "ele é candidato a confirmar, ainda não confirmado na loja oficial"
+      : "ele está vigente";
+  anunciar(`Jogo do link: "${titulo}" na ${nomeLoja(jogo.store)} — ${situacao}. O resgate é manual, no botão do card.`);
 }
 
 /* ---------- Listas de jogos ---------- */
@@ -836,6 +884,7 @@ async function carregarDados() {
   renderizarListas();
   renderizarHistorico();
   renderizarLojas();
+  aplicarLinkDireto();
 
   if (!estado.dadosOk && !estado.lojasOk) {
     mostrarErro("Não foi possível carregar os dados de jogos e lojas. Verifique sua conexão e tente de novo.");
