@@ -500,6 +500,29 @@ function montarCardJogo(jogo, agoraMs) {
     botao.addEventListener("click", () => marcarJogo(jogo, acao));
     acoesAparelho.appendChild(botao);
   }
+  const compartilhar = criar("button", "botao-acao", "Compartilhar");
+  compartilhar.type = "button";
+  compartilhar.setAttribute(
+    "aria-label",
+    `Compartilhar ${textoSeguro(jogo.title) || "jogo"} com alguém antes do prazo`
+  );
+  compartilhar.addEventListener("click", async () => {
+    const titulo = textoSeguro(jogo.title) || "Jogo";
+    const prazo = temPrazo ? ` até ${formatarData(jogo.ends_at)} (horário de Brasília)` : "";
+    const texto = candidato
+      ? `${titulo} é candidato a jogo grátis que fica na conta na ${nomeLoja(jogo.store)}${prazo} — a confirmar na loja, confira se está R$ 0,00:`
+      : `${titulo} grátis para ficar na sua conta na ${nomeLoja(jogo.store)}${prazo}. Resgate no link oficial antes de vencer:`;
+    const url = `${window.location.origin}${window.location.pathname}?utm_source=compartilhar&utm_medium=share`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Radar de Jogos Grátis", text: texto, url });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(`${texto} ${url}`);
+        anunciar(`Link de "${titulo}" copiado. É só colar e enviar.`);
+      }
+    } catch (e) { /* pessoa desistiu de compartilhar: nada a fazer */ }
+  });
+  acoesAparelho.appendChild(compartilhar);
   acoes.appendChild(acoesAparelho);
   corpo.appendChild(acoes);
 
