@@ -10,6 +10,7 @@
 
 [build]
   publish = "."
+  command = "python3 scripts/gerar-og.py"
   # Sem "command": não há build. O que está na branch main do GitHub é o
   # que vai ao ar no deploy automático do Netlify.
 
