@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-28T21:52:37Z",
+  "generated_at": "2026-12-29T21:47:28Z",
   "games": [
     {
-      "id": "epic-alien-isolation",
+      "id": "epic-the-survivalists",
       "store": "epic",
-      "title": "Alien: Isolation",
-      "url": "https://store.epicgames.com/pt-BR/p/alien-isolation",
-      "image": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
-      "ends_at": "2026-12-29T16:00:00.000Z",
+      "title": "The Survivalists",
+      "url": "https://store.epicgames.com/pt-BR/p/the-survivalists-a43bfc",
+      "image": "https://cdn1.epicgames.com/spt-assets/461d258b51204df48ff688cd5a1dcf76/the-survivalists-fldzj.png",
+      "ends_at": "2026-12-30T16:00:00.000Z",
       "price_cents": 0,
       "free_to_keep": true,
       "status": "vigente",
       "note": null,
-      "detected_at": "2026-12-28T21:52:37.535783+00:00"
+      "detected_at": "2026-12-29T21:47:28.164456+00:00"
     },
     {
       "id": "itch-dire-echo",
