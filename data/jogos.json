@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:47:28Z",
+  "generated_at": "2026-12-30T15:47:33Z",
   "games": [
     {
       "id": "epic-the-survivalists",
@@ -130,6 +130,19 @@
       "status": "candidato",
       "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
       "detected_at": "2026-12-25T15:47:18.840649+00:00"
+    },
+    {
+      "id": "gog-anna-s-quest",
+      "store": "gog",
+      "title": "Anna's Quest",
+      "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/6b3510a9390fa.jpg",
+      "ends_at": "2027-01-02T23:59:00Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "candidato",
+      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
+      "detected_at": "2026-12-30T15:47:33.073975+00:00"
     },
     {
       "id": "itch-easy-as-pi",
