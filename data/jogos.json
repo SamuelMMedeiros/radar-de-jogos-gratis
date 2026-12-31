@@ -1,19 +1,6 @@
 {
-  "generated_at": "2026-12-30T21:47:27Z",
+  "generated_at": "2026-12-31T21:47:22Z",
   "games": [
-    {
-      "id": "epic-another-crab-s-treasure",
-      "store": "epic",
-      "title": "Another Crab's Treasure",
-      "url": "https://store.epicgames.com/pt-BR/p/another-crabs-treasure-643c46",
-      "image": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
-      "ends_at": "2026-12-31T16:00:00.000Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "vigente",
-      "note": null,
-      "detected_at": "2026-12-30T21:47:27.394028+00:00"
-    },
     {
       "id": "itch-dire-echo",
       "store": "itch",
@@ -221,6 +208,19 @@
       "status": "candidato",
       "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
       "detected_at": "2026-12-21T04:06:19+00:00"
+    },
+    {
+      "id": "epic-payday-3",
+      "store": "epic",
+      "title": "PAYDAY 3",
+      "url": "https://store.epicgames.com/pt-BR/p/payday-3",
+      "image": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
+      "ends_at": "2027-01-07T16:00:00.000Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "vigente",
+      "note": null,
+      "detected_at": "2026-12-31T21:47:22.717322+00:00"
     },
     {
       "id": "itch-dual-chroma-academy-carols",
