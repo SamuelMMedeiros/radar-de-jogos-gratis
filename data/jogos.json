@@ -1,58 +1,6 @@
 {
-  "generated_at": "2026-12-31T21:47:22Z",
+  "generated_at": "2027-01-01T03:47:33Z",
   "games": [
-    {
-      "id": "itch-dire-echo",
-      "store": "itch",
-      "title": "Dire Echo",
-      "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/6a27eafa35794.jpg",
-      "ends_at": "2026-12-31T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
-    },
-    {
-      "id": "itch-nightbell",
-      "store": "itch",
-      "title": "NIGHTBELL",
-      "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/6a456f543d3c9.jpg",
-      "ends_at": "2026-12-31T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
-    },
-    {
-      "id": "itch-rulebound",
-      "store": "itch",
-      "title": "Rulebound",
-      "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
-      "ends_at": "2026-12-31T23:59:00Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-21T04:06:19+00:00"
-    },
-    {
-      "id": "itch-madness-inside",
-      "store": "itch",
-      "title": "Madness Inside",
-      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
-      "image": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
-      "ends_at": "2026-12-31T23:59:59Z",
-      "price_cents": 0,
-      "free_to_keep": true,
-      "status": "candidato",
-      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
-      "detected_at": "2026-12-25T15:47:18.840649+00:00"
-    },
     {
       "id": "itch-hotdog-killer",
       "store": "itch",
@@ -221,6 +169,19 @@
       "status": "vigente",
       "note": null,
       "detected_at": "2026-12-31T21:47:22.717322+00:00"
+    },
+    {
+      "id": "itch-madness-inside",
+      "store": "itch",
+      "title": "Madness Inside",
+      "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
+      "image": "https://www.gamerpower.com/offers/1b/67c76007697b3.jpg",
+      "ends_at": "2027-12-31T23:59:59Z",
+      "price_cents": 0,
+      "free_to_keep": true,
+      "status": "candidato",
+      "note": "Detectado via GamerPower (agregador): confirmar grátis, prazo e elegibilidade no Brasil na página oficial antes de resgatar.",
+      "detected_at": "2026-12-25T15:47:18.840649+00:00"
     },
     {
       "id": "itch-dual-chroma-academy-carols",
